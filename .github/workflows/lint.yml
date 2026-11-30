@@ -1,6 +1,5 @@
 name: TS Lint Checks
-
-run-name: Vaani CI - ${{ github.event_name == 'pull_request' && 'Pull Request' || 'Push' }} - ${{ github.head_ref || github.ref_name }}
+run-name: Validate & secure - ${{ github.event_name == 'pull_request' && 'Pull Request' || 'Push' }} - ${{ github.head_ref || github.ref_name }}
 
 on:
   pull_request:
