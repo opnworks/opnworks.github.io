@@ -1,21 +1,8 @@
 import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
 
-export default [
-  {
-    files: ["**/*.js"],
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      globals: {
-        window: "readonly",
-        document: "readonly",
-        console: "readonly",
-        fetch: "readonly",
-        localStorage: "readonly",
-      },
-    },
-    rules: {
-      ...js.configs.recommended.rules,
-    },
-  },
-];
+export default defineConfig({
+  files: ["**/*.{ts,tsx}"],
+  extends: [js.configs.recommended, tseslint.configs.recommended],
+});

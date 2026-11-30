@@ -1,4 +1,6 @@
-name: JS Lint Checks
+name: TS Lint Checks
+
+run-name: Vaani CI - ${{ github.event_name == 'pull_request' && 'Pull Request' || 'Push' }} - ${{ github.head_ref || github.ref_name }}
 
 on:
   pull_request:
@@ -10,8 +12,8 @@ on:
       - main
 
 jobs:
-  javascript-linting:
-    name: Run ESLint on JavaScript Files
+  typescript-linting:
+    name: Run ESLint on TypeScript Files
     runs-on: ubuntu-latest
 
     steps:
