@@ -1,0 +1,33 @@
+name: TS Lint Checks
+
+run-name: Vaani CI - ${{ github.event_name == 'pull_request' && 'Pull Request' || 'Push' }} - ${{ github.head_ref || github.ref_name }}
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+jobs:
+  typescript-linting:
+    name: Run ESLint on TypeScript Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set Up Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Run ESLint Code Quality Checks
+        run: npm run lint
