@@ -2,17 +2,23 @@
 
 Opnworks is a home for open-source tools built to be useful to people, from personal apps to software-development agents. Explore the projects, find one that interests you, and see how to contribute.
 
-The site is published at <https://opnworks.github.io>. Project details live in [`projects.json`](projects.json); update that catalog when adding or changing a project.
+The site is built with React, TypeScript, and Vite and published at <https://opnworks.github.io>. Project details live in [`projects.json`](projects.json); update that catalog when adding or changing a project.
 
 ## Local preview
 
-From the repository root, serve the site with any static file server. For example:
+Install dependencies and start the Vite development server:
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open <http://localhost:8000>.
+To build and preview the production bundle locally:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Categories
 
@@ -24,4 +30,4 @@ Only projects with a catalog entry are shown. Add new categories as projects are
 
 ## Publish
 
-GitHub Pages is configured to deploy the `main` branch's root folder. Project code, issues, roadmaps, and contribution instructions remain in each project's own repository.
+GitHub Pages is configured to deploy the built `dist/` output via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on pushes to `main`. Project code, issues, roadmaps, and contribution instructions remain in each project's own repository.
