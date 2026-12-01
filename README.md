@@ -2,7 +2,7 @@
 
 Opnworks is a home for open-source tools built to be useful to people, from personal apps to software-development agents. Explore the projects, find one that interests you, and see how to contribute.
 
-The site is built with React, TypeScript, and Vite and published at <https://opnworks.github.io>. Project details live in [`projects.json`](projects.json); update that catalog when adding or changing a project.
+The site is built with React, TypeScript, and Vite and published at <https://opnworks.github.io>. Project details live in [`projects.json`](projects.json); update that catalog when adding or changing a project. An **Ideas** tab collects ideas (title, description, author); shared ideas are served by a small backend ([`server/`](server/README.md), `npm run server`) backed by a JSON file, seeded from [`ideas.json`](ideas.json).
 
 ## Local preview
 

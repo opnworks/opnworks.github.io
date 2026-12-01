@@ -10,3 +10,7 @@ The site is a static React application built with Vite. Its project cards are ge
 4. Preview the page locally using the commands in the README (`npm install && npm run dev`) and check that search, filters, and links work on desktop and mobile.
 
 The hub is an invitation and index, not a second source of truth. Code, issues, roadmaps, and contribution instructions belong in each project's repository.
+
+## Add an idea
+
+The **Ideas** tab lets visitors share an idea (title, description, author). Submissions are stored on the shared ideas backend (see [`server/README.md`](server/README.md)) and shown to everyone. The repo-root [`ideas.json`](ideas.json) (`title`, `description`, `author`) seeds the board on a fresh backend and lists committed ideas; keep entries short and factual. Locally, run `npm run dev` and `npm run server`, and set `VITE_IDEAS_API_URL` (see `.env.example`).
