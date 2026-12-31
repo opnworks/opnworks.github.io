@@ -1,47 +1,44 @@
-import { useEffect, useState } from "react";
-import Header from "./components/Header.tsx";
-import Hero from "./components/Hero.tsx";
-import ProjectCatalog from "./components/ProjectCatalog.tsx";
-import IdeasSection from "./components/IdeasSection.tsx";
-import CollabSection from "./components/CollabSection.tsx";
-import Footer from "./components/Footer.tsx";
-import projectsData from "../projects.json";
-import type { Project } from "./types/project.ts";
-import type { Tab } from "./types/tab.ts";
+import IdeasSection from "./components/ideas/IdeasSection.tsx";
+import CollabSection from "./components/layout/CollabSection.tsx";
+import Footer from "./components/layout/Footer.tsx";
+import Header from "./components/layout/Header.tsx";
+import Hero from "./components/layout/Hero.tsx";
+import ProjectCatalog from "./components/projects/ProjectCatalog.tsx";
+import SkipLink from "./components/ui/SkipLink.tsx";
+import type { HttpUrl } from "./domain/branded.ts";
+import type { CatalogLoadResult } from "./domain/errors.ts";
+import type { IdeaBoard } from "./domain/idea.ts";
+import { getSkipLinkTarget } from "./domain/navigation.ts";
+import type { ProjectDirectory } from "./domain/project.ts";
+import { useActiveTab } from "./hooks/useActiveTab.ts";
 
-function getTabFromHash(): Tab {
-  return window.location.hash === "#ideas" ? "ideas" : "projects";
+export interface AppProps {
+  readonly projectCatalog: CatalogLoadResult<ProjectDirectory>;
+  readonly ideaCatalog: CatalogLoadResult<IdeaBoard>;
+  readonly onOpenIssueUrl?: (url: HttpUrl) => void;
 }
 
-export default function App() {
-  const projects: Project[] = Array.isArray(projectsData) ? projectsData : [];
-  const [activeTab, setActiveTab] = useState<Tab>(getTabFromHash);
-
-  useEffect(() => {
-    function handleHashChange() {
-      setActiveTab(getTabFromHash());
-    }
-
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
-  }, []);
-
-  const skipTarget = activeTab === "ideas" ? "#ideas" : "#projects";
-  const skipLabel =
-    activeTab === "ideas" ? "Skip to ideas" : "Skip to projects";
+export default function App({
+  projectCatalog,
+  ideaCatalog,
+  onOpenIssueUrl,
+}: AppProps) {
+  const activeTab = useActiveTab();
+  const skipLink = getSkipLinkTarget(activeTab);
 
   return (
     <>
-      <a className="skip-link" href={skipTarget}>
-        {skipLabel}
-      </a>
+      <SkipLink target={skipLink} />
       <Header activeTab={activeTab} />
       <main id="top">
         <Hero />
         {activeTab === "ideas" ? (
-          <IdeasSection />
+          <IdeasSection
+            catalog={ideaCatalog}
+            onOpenIssueUrl={onOpenIssueUrl}
+          />
         ) : (
-          <ProjectCatalog projects={projects} />
+          <ProjectCatalog catalog={projectCatalog} />
         )}
         <CollabSection />
       </main>

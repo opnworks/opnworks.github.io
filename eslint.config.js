@@ -1,8 +1,16 @@
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
+import reactHooks from "eslint-plugin-react-hooks";
+import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
-export default defineConfig({
-  files: ["**/*.{ts,tsx}"],
-  extends: [js.configs.recommended, tseslint.configs.recommended],
-});
+export default defineConfig([
+  globalIgnores(["dist/**", "coverage/**", "node_modules/**"]),
+  {
+    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+    ],
+  },
+]);

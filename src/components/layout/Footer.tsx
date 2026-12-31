@@ -1,19 +1,19 @@
+import { ExternalLink, Link } from "../common/index.ts";
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <a
+        <ExternalLink
           className="footer-brand"
           href="https://github.com/opnworks"
-          target="_blank"
-          rel="noreferrer"
         >
           Opnworks <span>·</span> building in the open
-        </a>
+        </ExternalLink>
         <p>New projects and new collaborators always welcome.</p>
-        <a className="back-top" href="#top">
+        <Link className="back-top" href="#top">
           Back to top
-        </a>
+        </Link>
       </div>
     </footer>
   );

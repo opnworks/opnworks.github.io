@@ -2,20 +2,23 @@
 
 Opnworks is a home for open-source tools built to be useful to people, from personal apps to software-development agents. Explore the projects, find one that interests you, and see how to contribute.
 
-The site is built with React, TypeScript, and Vite and published at <https://opnworks.github.io>. Project details live in [`projects.json`](projects.json); update that catalog when adding or changing a project. An **Ideas** tab collects ideas (title, description, author); shared ideas are served by a small backend ([`server/`](server/README.md), `npm run server`) backed by a JSON file, seeded from [`ideas.json`](ideas.json).
+The site is a static application built with React, TypeScript, and Vite and published at <https://opnworks.github.io>. Project details live in [`projects.json`](projects.json); update that catalog when adding or changing a project. The **Ideas** tab lists community ideas from [`ideas.json`](ideas.json) and opens prefilled GitHub issues for new proposals.
 
-## Local preview
+## Local development
 
-Install dependencies and start the Vite development server:
+Requires Node.js 24 LTS (see [`.nvmrc`](.nvmrc)). Install dependencies reproducibly and start the Vite development server:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-To build and preview the production bundle locally:
+Run quality checks and build the production bundle locally:
 
 ```bash
+npm run lint
+npm run typecheck
+npm test
 npm run build
 npm run preview
 ```
@@ -27,6 +30,11 @@ npm run preview
 - **Research & experiments** — explorations, prototypes, and emerging ideas.
 
 Only projects with a catalog entry are shown. Add new categories as projects are added; avoid empty or aspirational project cards.
+
+## Architecture & standards
+
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — module boundaries, domain layer (`src/domain/`), and the three-tier component model (`src/components/common/` portable Opnworks primitives vs. hub-specific `ui/`, `layout/`, `projects/`, and `ideas/`).
+- [`.github/coding-standard.md`](.github/coding-standard.md) & [`AGENTS.md`](AGENTS.md) — coding standards and AI agent workflow rules.
 
 ## Publish
 

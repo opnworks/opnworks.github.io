@@ -84,6 +84,11 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 3px; color
 .project-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: #fbfaf7; animation: rise .35s both; animation-delay: calc(var(--card-index, 0) * 55ms); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
 .project-card:hover { transform: translateY(-3px); border-color: #b7c8be; box-shadow: 0 13px 30px rgb(29 39 36 / 6%); }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.card-topline { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.project-category { color: var(--green); font: 12px/1.5 var(--mono); }
+.project-category span { padding: 0 4px; color: #a0aaa4; }
+.project-stage { display: inline-flex; align-items: center; flex: 0 0 auto; color: var(--muted); text-align: right; font: 12px/1.5 var(--mono); }
+.stage-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #e7a66e; }
 .card-main { flex: 1; padding: 22px 22px 20px; }
 .project-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .project-title-row h3 { margin: 0; font: 700 27px/1.2 var(--display); letter-spacing: -.045em; }
@@ -96,8 +101,9 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 3px; color
 .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 19px; }
 .tech-tag { padding: 6px 9px; border-radius: 2px; background: #e9eee8; color: #3e554a; font: 12px var(--mono); }
 .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 22px; border-top: 1px solid var(--line); }
-.primary-action { display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px; background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 700; transition: background .15s ease; }
+.primary-action { display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px; border: 0; background: var(--lime); color: var(--ink); cursor: pointer; font-size: 14px; font-weight: 700; transition: background .15s ease; }
 .primary-action:hover { background: #bce650; }
+.primary-action:disabled { opacity: .6; cursor: default; }
 .secondary-actions { display: flex; gap: 14px; }
 .secondary-actions a { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; white-space: nowrap; }
 .secondary-actions a:hover { color: var(--green); }
@@ -119,9 +125,9 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 3px; color
 .field input::placeholder, .field textarea::placeholder { color: #929b96; }
 .field-error { margin: 0; color: #b4452a; font-size: 13px; }
 .form-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.form-actions .primary-action { border: 0; cursor: pointer; }
-.form-actions .primary-action:disabled { opacity: .6; cursor: default; }
 .form-note { color: var(--muted); font-size: 14px; }
+.inline-link { color: var(--green); font-weight: 600; text-decoration: underline; }
+.catalog-error { padding: 20px 24px; border: 1px solid var(--orange); background: #fbfaf7; color: #b4452a; font-size: 15px; }
 .idea-storage-note { max-width: 720px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .idea-storage-note a { color: var(--green); text-decoration: underline; }
 .idea-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
@@ -179,6 +185,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 3px; color
   .project-list { grid-template-columns: 1fr; gap: 14px; }
   .project-summary { min-height: 0; }
   .project-context { grid-template-columns: 1fr; gap: 14px; }
+  .card-topline { flex-wrap: wrap; padding: 14px 16px; }
   .card-main { padding: 19px 16px; }
   .card-actions { padding: 14px 16px; }
   .secondary-actions { flex-wrap: wrap; }

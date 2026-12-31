@@ -1,3 +1,5 @@
+import { Link } from "../common/index.ts";
+
 export default function CollabSection() {
   return (
     <section className="collab-section" aria-labelledby="collab-title">
@@ -14,9 +16,9 @@ export default function CollabSection() {
               You don’t need to have everything figured out before joining in.
             </p>
           </div>
-          <a className="collab-link" href="#projects">
+          <Link className="collab-link" href="#projects">
             Choose a project
-          </a>
+          </Link>
         </div>
       </div>
     </section>

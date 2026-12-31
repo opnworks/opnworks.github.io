@@ -1,6 +1,9 @@
-node_modules
-dist
+node_modules/
+dist/
+coverage/
 .DS_Store
 *.local
-.idea
-server/data/ideas.json
+.env
+.env.*
+!.env.example
+.idea/

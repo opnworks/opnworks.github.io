@@ -1,3 +1,5 @@
+import { Link } from "../common/index.ts";
+
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -17,9 +19,9 @@ export default function Hero() {
             agents for software development. Find a project that clicks and jump
             straight into the work.
           </p>
-          <a className="hero-cta" href="#projects">
+          <Link className="hero-cta" href="#projects">
             Browse projects
-          </a>
+          </Link>
         </div>
         <div className="hero-note" aria-label="Hub principle">
           <span className="note-index">01 / THE IDEA</span>

@@ -1,6 +1,6 @@
 name: TS Lint Checks
 
-run-name: Vaani CI - ${{ github.event_name == 'pull_request' && 'Pull Request' || 'Push' }} - ${{ github.head_ref || github.ref_name }}
+run-name: Opnworks CI - ${{ github.event_name == 'pull_request' && 'Pull Request' || 'Push' }} - ${{ github.head_ref || github.ref_name }}
 
 on:
   pull_request:
@@ -10,6 +10,9 @@ on:
   push:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   typescript-linting:
@@ -23,7 +26,7 @@ jobs:
       - name: Set Up Node.js Environment
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install Project Dependencies
@@ -31,3 +34,12 @@ jobs:
 
       - name: Run ESLint Code Quality Checks
         run: npm run lint
+
+      - name: Run TypeScript Type Checks
+        run: npm run typecheck
+
+      - name: Run Unit and Component Tests
+        run: npm test
+
+      - name: Verify Production Build
+        run: npm run build
